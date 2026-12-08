@@ -12,14 +12,22 @@
 public class Cereal {
     // Declare your 5 private instance variables here:
     // name, calories, fiber, carbohydrates, cups
-
-
-
+    private String name;
+    private int calories;
+    private int fiber;
+    private int carbohydrates;
+    private double cups;
 
     // Write your constructor here
     // It should take 5 parameters in this order:
     // String name, int calories, int fiber, int carbohydrates, double cups
-
+public Cereal(String name, int calories, int fiber, int carbohydrates, double cups){
+    this.name = name;
+    this.calories = calories;
+    this.fiber = fiber;
+    this.carbohydrates = carbohydrates;
+    this.cups = cups;
+}
 
 
 
@@ -29,7 +37,11 @@ public class Cereal {
     // getFiber() - returns int
     // getCarbohydrates() - returns int
     // getCups() - returns double
-
+    public String getName(){ return name; }
+    public int getCalories() { return calories; }
+    public int getFiber() { return fiber; }
+    public int getCarbohydrates() { return carbohydrates; }
+    public double getCups() { return cups; }
 
 
 
@@ -38,7 +50,9 @@ public class Cereal {
     // Write your toString() method here
     // Should return a String with all the cereal data
     // Example: "100% Bran - Calories: 70, Fiber: 10g, Carbs: 5g, Serving: 0.33 cups"
-
+    public String toString(){
+        return this.name + " - Calories: " + calories + ", Fiber: " + fiber + "g, Carbs" + "g, Serving: " + cups + " cups";
+    }
 
 
 
