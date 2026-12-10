@@ -32,11 +32,13 @@ public class CerealRunner3 {
      * @return ArrayList of cereals meeting criteria
      */
     public static ArrayList<Cereal> filterCarbsPerCup(int min, int max) {
+        ArrayList<Cereal> result = new ArrayList<>();
+        for(Cereal scanCereal : cereals){
+            double carbsPerCup = scanCereal.getCarbohydrates() / scanCereal.getCups();
 
-
-
-
-        return null;  // Replace with your code
+            if(carbsPerCup >= min && carbsPerCup <= max) result.add(scanCereal);
+        }
+        return result;  // Replace with your code
     }
 
     /**
@@ -57,11 +59,20 @@ public class CerealRunner3 {
      * @return Cereal with highest fiber percentage, or null if empty
      */
     public static Cereal highestPercentFiber() {
+        // reject lists of 0
+        if (cereals.size() == 0) return null;
+        // pick the first one as our initial leader
+        Cereal best = cereals.get(0);
 
-
-
-
-        return null;  // Replace with your code
+        // look for a better leader
+        for(Cereal scanCereal : cereals){
+            double scanFiber = scanCereal.getFiber() / scanCereal.getCalories();
+            double currentWinner = best.getFiber() / best.getCalories();
+            if(scanFiber > currentWinner){
+                best = scanCereal;
+            }
+        }
+        return best;
     }
 
     /**
@@ -73,10 +84,7 @@ public class CerealRunner3 {
      * @return net carbs
      */
     public static double findNetCarbs(Cereal c) {
-
-
-
-        return 0;  // Replace with your code
+        return c.getCarbohydrates() - c.getFiber();
     }
 
     // ========================================================================
